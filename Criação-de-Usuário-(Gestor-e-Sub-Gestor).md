@@ -10,10 +10,10 @@
 - Automaticamente, um e-mail éenviado para o e-mail do usuário informado conténdo um link para que o usuário possa definir a sua senha. O link gerado possui a seguinte estrutura: **/auth/definir-senha/$TOKEN**
   - O valor **$TOKEN** é substituido por um JWT gerado pelo backend conténdo apenas o ID do item **PasswordRecovery** cadastrado na etapa anterior como payload.
 - O usuário, ao visualizar o seu e-mail, clica no link informado acima e é direcionado para uma página onde pode definir sua senha através de um formulário.
-- Ao preencher o formulário e enviar sua senha, o seu Usuário correspondente é atualizado no banco de dados com a senha informada (criptografada etc) e o item do PasswordRecovery que foi gerado é deletado do banco (soft-delete!!!).
+- Ao preencher o formulário e enviar sua senha, o seu registro de Usuário correspondente é atualizado no banco de dados com a senha informada (criptografada etc) e o item do PasswordRecovery que foi gerado é invalidado no banco.
 
 ### Notas
-- Caso o mesmo usuário tente usar o mesmo link de definição de senha uma segunda vez, após já ter definido a sua senha, ele não conseguirá enviar o formulário novamente pois o item do PasswordRecovery (referenciado na payload do JWT do link) já foi removido/invalidado.
+- Caso o mesmo usuário tente usar o mesmo link de definição de senha uma segunda vez, após já ter definido a sua senha, ele não conseguirá enviar o formulário novamente pois o item do PasswordRecovery (referenciado na payload do JWT do link) já foi invalidado.
 - Caso ocorra alguma falha no envio do e-mail, o usuário pode recorrer da seguitne forma:
   1. Acessar a tela de Login do sistema e clicar na opção "RECUPERAR SENHA".
   2. Preencher o seu e-mail e submeter o formulário.
